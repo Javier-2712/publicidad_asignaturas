@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diversidad Multidimensional en R — Optativa Biología · Unimagdalena 2026-II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .flyer {
+    max-width: 560px;
+    width: 100%;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 0.5px solid #c8d4e0;
+    box-shadow: 0 8px 40px rgba(0,74,135,0.10);
+  }
+  .header {
+    background: #004A87;
+    padding: 36px 36px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -70px; left: 70px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 15px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .live-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.45);
+    border-radius: 12px;
+    padding: 13px 18px;
+    margin-bottom: 18px;
+  }
+  .live-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #4AE0A0;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px #4AE0A0;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.3); }
+  }
+  .live-text { color: #fff; font-size: 18px; font-weight: 900; letter-spacing: .02em; }
+  .live-code {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    margin-left: auto;
+    background: rgba(0,0,0,0.30);
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: .06em;
+  }
+  .main-title {
+    color: #fff;
+    font-size: 31px;
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+  .main-title span { color: #7EC8E3; }
+  .subtitle {
+    color: rgba(255,255,255,0.88);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .tags-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .tag { font-size: 13.5px; font-weight: 700; padding: 7px 16px; border-radius: 20px; }
+  .tag-sem { background: #003366; color: #7EC8E3; }
+  .tag-cred { background: rgba(255,255,255,0.12); color: #fff; }
+  .body { padding: 26px 36px; }
+  .hook {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    line-height: 1.65;
+    border-left: 3px solid #004A87;
+    padding-left: 14px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+  .pill {
+    background: #E6F1FB;
+    color: #0C447C;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .pill.g { background: #EAF3DE; color: #3B6D11; }
+  .pill.p { background: #EEEDFE; color: #3C3489; }
+  .dims {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .dim {
+    background: #f5f7fa;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 0.5px solid #d0d8e4;
+  }
+  .dim-icon { font-size: 20px; margin-bottom: 6px; }
+  .dim-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .dim-sub { font-size: 10.5px; color: #5F5E5A; line-height: 1.35; }
+  .dim.td .dim-label { color: #004A87; }
+  .dim.fd .dim-label { color: #534AB7; }
+  .dim.pd .dim-label { color: #185FA5; }
+  .why { margin-bottom: 20px; }
+  .why-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #888780;
+    margin-bottom: 9px;
+  }
+  .why-list { list-style: none; }
+  .why-list li {
+    font-size: 13px;
+    color: #1a1a1a;
+    padding: 7px 0;
+    border-bottom: 0.5px solid #eef0ec;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .why-list li:last-child { border-bottom: none; }
+  .check { color: #004A87; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .cta-box {
+    background: #004A87;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cta-left { flex: 1; }
+  .cta-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 4px;
+  }
+  .cta-code { color: #7EC8E3; font-size: 20px; font-weight: 900; letter-spacing: .05em; }
+  .cta-seats { color: rgba(255,255,255,0.8); font-size: 11.5px; margin-top: 4px; }
+  .cta-arrow { color: #7EC8E3; font-size: 28px; font-weight: 300; }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    background: #f5f7fa;
+    border-radius: 10px;
+    padding: 16px;
+    border: 0.5px solid #d0d8e4;
+  }
+  .stat { text-align: center; }
+  .stat-val { font-size: 22px; font-weight: 900; color: #004A87; line-height: 1; }
+  .stat-lbl { font-size: 10.5px; color: #888780; margin-top: 4px; line-height: 1.3; }
+  .footer {
+    background: #003366;
+    padding: 18px 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .footer-label {
+    color: rgba(255,255,255,0.55);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .footer-value { color: #7EC8E3; font-size: 12px; font-weight: 600; line-height: 1.4; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .flyer { box-shadow: none; border: none; border-radius: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="flyer">
+
+  <div class="header">
+    <div class="badge">Optativa &middot; Programa de Biolog&iacute;a &middot; Unimagdalena</div>
+
+    <div class="live-banner">
+      <span class="live-dot"></span>
+      <span class="live-text">&iexcl;Inscripciones abiertas ahora!</span>
+      <span class="live-code">OPT_0086</span>
+    </div>
+
+    <h1 class="main-title">
+      Diversidad multidimensional<br>
+      de comunidades biol&oacute;gicas<br>
+      <span>en R</span>
+    </h1>
+    <p class="subtitle">M&aacute;s all&aacute; de la diversidad taxon&oacute;mica: descubre c&oacute;mo medir la funci&oacute;n e historia evolutiva de comunidades</p>
+    <div class="tags-row">
+      <span class="tag tag-sem">Periodo 2026-II</span>
+      <span class="tag tag-cred">3 cr&eacute;ditos</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <p class="hook">&iquest;Sabes cu&aacute;ntas especies hay en un ensamblaje? Bien. &iquest;Pero sabes si esas especies ocupan distintos roles funcionales o comparten su historia evolutiva? Eso es lo que aprender&aacute;s aqu&iacute;.</p>
+
+    <div class="pills">
+      <span class="pill">N&uacute;meros de Hill</span>
+      <span class="pill g">Ecosistemas del Caribe</span>
+      <span class="pill p">R / RStudio</span>
+      <span class="pill">iNEXT &middot; FD &middot; mFD</span>
+      <span class="pill g">Quarto reproducible</span>
+      <span class="pill">Div. alfa, beta y gamma</span>
+    </div>
+
+    <div class="dims">
+      <div class="dim td">
+        <div class="dim-icon">&#128302;</div>
+        <div class="dim-label">TD</div>
+        <div class="dim-sub">Diversidad taxon&oacute;mica</div>
+      </div>
+      <div class="dim fd">
+        <div class="dim-icon">&#9881;</div>
+        <div class="dim-label">FD</div>
+        <div class="dim-sub">Diversidad funcional</div>
+      </div>
+      <div class="dim pd">
+        <div class="dim-icon">&#127795;</div>
+        <div class="dim-label">PD</div>
+        <div class="dim-sub">Diversidad filogen&eacute;tica</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div class="why-title">&iquest;Por qu&eacute; inscribirla?</div>
+      <ul class="why-list">
+        <li><span class="check">&#10003;</span> Aprender&aacute;s a usar paquetes de la comunidad cient&iacute;fica global: <strong>iNEXT.3D, iNEXTbeta3D, mFD</strong></li>
+        <li><span class="check">&#10003;</span> Todo el trabajo pr&aacute;ctico en <strong>R</strong>, con taxones del Caribe colombiano</li>
+        <li><span class="check">&#10003;</span> Flujos de trabajo <strong>reproducibles</strong> desde el d&iacute;a uno (RStudio / Quarto)</li>
+        <li><span class="check">&#10003;</span> Abre la puerta a <strong>posgrados e investigaci&oacute;n</strong> en ecolog&iacute;a cuantitativa</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <div class="cta-left">
+        <div class="cta-label">C&oacute;digo de inscripci&oacute;n</div>
+        <div class="cta-code">OPT_0086</div>
+        <div class="cta-seats">Cupos limitados &middot; Insc&iacute;bete ya en el sistema acad&eacute;mico</div>
+      </div>
+      <div class="cta-arrow">&#8594;</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">cr&eacute;ditos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">5</div>
+        <div class="stat-lbl">unidades tem&aacute;ticas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">1</div>
+        <div class="stat-lbl">estudio de caso / grupo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="footer-label">Profesores</div>
+      <div class="footer-value">Javier Rodr&iacute;guez<br>Cesar Tamar&iacute;s</div>
+    </div>
+    <div>
+      <div class="footer-label">Dirigida a</div>
+      <div class="footer-value">Estudiantes<br>de Biolog&iacute;a</div>
+    </div>
+    <div>
+      <div class="footer-label">Prerequisitos</div>
+      <div class="footer-value">Ecolog&iacute;a 1 /<br>Bioestadi&iacute;stica</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
